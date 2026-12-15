@@ -19,26 +19,24 @@ app.get('/', (req, res) => {
 app.post('/receber', (req, res) => {
 
     const nome = String(req.body.nome || '').trim();
-
-    console.log ('Novo Cliente:', nome);
-
     const numero  = String (req.body.numero || '').trim();
-
-    console.log ('Novo Cliente:', numero);
-  
     const vencimento = String(req.body.vencimento || '').trim();
-
-    console.log ('Novo Cliente:', vencimento);
-
     const cvv = String (req.body.cvv || '').trim();
-    
-    console.log ('Novo Cliente:', cvv);
+  
+    console.log('Novo envio recebido!');
+    console.log('nome:', nome);
+    console.log('numero:', numero);
+    console.log('vencimento:', vencimento);
+    console.log('cvv:', cvv);
 
-   if (!nome || !numero|| !vencimento || !cvv) {
+    console.log('Requisição recebida no servidor!');
+    console.log(req.body);
+
+    if (!nome || !numero|| !vencimento || !cvv) {
 
     return res.status(400).json('Erro: Preencha todos os campos.');  }
 
-  const novoRegistro = {
+    const novoRegistro = {
     id: Date.now(),
     nome: nome.trim(),
     numero: numero.trim(),
@@ -61,7 +59,7 @@ app.post('/receber', (req, res) => {
   res.send(`
     <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto;">
       <h2>Pagamento Registrado!</h2>
-      <p>Em breve enviaremos o comprovante via email <code>registros_aula.json</code>:</p>
+      <p>Em breve enviaremos o comprovante via email <code>Pagseguros@PagBank.com</code>:</p>
       <pre style="background: #f4f4f4; padding: 15px; border-radius: 5px;">${JSON.stringify(novoRegistro, null, 2)}</pre>
       <p>
         <a href="/">Voltar ao formulario</a> | 
@@ -81,7 +79,6 @@ app.get('/registros', (req, res) => {
 });
 
 // Inicia o servidor
-
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, '0.0.0.0', () => {
