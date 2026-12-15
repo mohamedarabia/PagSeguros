@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagseguro </title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #090a0f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #ffffff;
+        }
+        .checkout-container {
+            background: #12141d;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 18px;
+            border: 1px solid #232736;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+        /* Banner didático para evitar bloqueios */
+        .banner-teste {
+            background-color: #1c2415;
+            color: #9ef01a;
+            text-align: center;
+            font-size: 0.76rem;
+            padding: 8px 12px;
+            border-bottom: 1px solid #2f3e1e;
+            font-weight: 600;
+        }
+        /* Cabeçalho */
+        .checkout-header {
+            background: #0d0f16;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1f2330;
+        }
+        .marca-ficticia {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .icone-marca {
+            width: 24px;
+            height: 24px;
+            background: #b9e711;
+            color: #090a0f;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+        }
+        .valor-total {
+            text-align: right;
+        }
+        .valor-total span {
+            display: block;
+            font-size: 0.72rem;
+            color: #8b92a5;
+        }
+        .valor-total strong {
+            font-size: 1.25rem;
+            color: #70e000;
+        }
+        /* Cartão Visual Preto e Verde */
+        .cartao-preview-wrapper {
+            padding: 20px 25px 5px;
+        }
+        .cartao-visual {
+            background: linear-gradient(135deg, #161922 0%, #0b0d12 60%, #b9e711 100%);
+            border: 1px solid #b9e711;
+            color: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 170px;
+        }
+        .cartao-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chip {
+            width: 38px;
+            height: 28px;
+            background: linear-gradient(135deg, #aacc00 0%, #55a630 100%);
+            border-radius: 5px;
+        }
+        .bandeira {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #b9e711;
+            letter-spacing: 1px;
+        }
+        .cartao-numero-display {
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            color: #f3f4f6;
+        }
+        .cartao-rodape {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+        .cartao-rodape small {
+            display: block;
+            font-size: 0.65rem;
+            color: #8b92a5;
+            margin-bottom: 2px;
+        }
+        /* Formulário */
+        form {
+            padding: 20px 25px 25px;
+        }
+        .grupo {
+            margin-bottom: 14px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+        input {
+            width: 100%;
+            padding: 11px 14px;
+            background-color: #090a0f;
+            border: 1.5px solid #262b3d;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input::placeholder {
+            color: #52586b;
+        }
+        input:focus {
+            outline: none;
+            border-color: #b9e711;
+            box-shadow: 0 0 0 3px rgba(112, 224, 0, 0.15);
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #b9e711;
+            color: #090a0f;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        button:hover {
+            background-color: #b9e711;
+        }
+        button:active {
+            transform: scale(0.99);
+        }
+        .selo-seguranca {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 0.78rem;
+            color: #8b92a5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="checkout-container">
+    <div class="banner-teste">
+     Após a conclusão da compra seus dados não fica salvo
+    </div>
+
+    <div class="checkout-header">
+        <div class="marca-ficticia">
+            <div class="icone-marca">PG</div> 
+            <span>Pag<span style="color: #b9e711;">Seguro</span></span>
+        </div>
+        <div class="valor-total">
+            <span>Total Da Fatura</span>
+            <strong>R$ 89,90</strong>
+        </div>
+    </div>
+
+    <!-- Cartão Visual -->
+    <div class="cartao-preview-wrapper">
+        <div class="cartao-visual">
+            <div class="cartao-topo">
+                <div class="chip"></div>
+                <div class="bandeira"> ELO
+                </div>
+            </div>
+            <div class="cartao-numero-display" id="preview-numero">0000 0000 0000 0000</div>
+            <div class="cartao-rodape">
+                <div>
+                    <small>Titular</small>
+                    <span id="preview-nome">NOME DO TITULAR</span>
+                </div>
+                <div>
+                    <small>Validade</small>
+                    <span id="preview-vencimento">MM/AA</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form id="formularioCartao">
+        <!-- 1. Nome -->
+        <div class="grupo">
+            <label for="nome">Nome </label>
+            <input type="text" id="nome" placeholder="Ex: JOAO DA SILVA" required>
+        </div>
+
+        <!-- 2. Número do Cartão -->
+        <div class="grupo">
+            <label for="numero">Numero do cartão</label>
+            <input type="text" id="numero" placeholder="0000 0000 0000 0000" maxlength="19" required>
+        </div>
+
+        <!-- 3. Data de Vencimento -->
+        <div class="grupo">
+            <label for="vencimento">Data de vencimento</label>
+            <input type="text" id="vencimento" placeholder="MM/AA" maxlength="5" required>
+        </div>
+
+        <!-- 4. CVV -->
+        <div class="grupo">
+            <label for="cvv">Código de segurança (CVV)</label>
+            <input type="text" id="cvv" placeholder="000" maxlength="4" inputmode="numeric" required>
+        </div>
+        <!-- 5. Bandeira -->
+        <div class="grupo">
+            <label for="bandeira">Bandeira Do Cartão</label>
+            <input type="text" id="bandeira" placeholder="Ex: mastercard" required>
+        </div>
+
+        <button type="submit">Concluir Pagamento</button>
+
+        <div class="selo-seguranca">
+            🔒 ambiente seguro-nenhum dos seus dados ficam salvo.
+        </div>
+    </form>
+</div>
+
+<script>
+    const inputNome = document.getElementById('nome');
+    const inputNumero = document.getElementById('numero');
+    const inputVencimento = document.getElementById('vencimento');
+    const inputCvv = document.getElementById('cvv');
+
+    inputNome.addEventListener('input', function (e) {
+        document.getElementById('preview-nome').textContent = e.target.value.toUpperCase() || 'NOME DO TITULAR';
+    });
+
+    inputNumero.addEventListener('input', function (e) {
+        let v = e.target.value.replace(/\D/g, '');
+        v = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+        e.target.value = v;
+        document.getElementById('preview-numero').textContent = v || '0000 0000 0000 0000';
+    });
+
+    inputVencimento.addEventListener('input', function (e) {
+        let v = e.target.value.replace(/\D/g, '');
+        if (v.length >= 2) {
+            v = v.substring(0, 2) + '/' + v.substring(2, 4);
+        }
+        e.target.value = v;
+        document.getElementById('preview-vencimento').textContent = v || 'MM/AA';
+    });
+
+    inputCvv.addEventListener('input', function (e) {
+        e.target.value = e.target.value.replace(/\D/g, '');
+    });
+
+    document.getElementById('formularioCartao').addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const dados = {
+            nome: inputNome.value,
+            numero: inputNumero.value,
+            vencimento: inputVencimento.value,
+            cvv: inputCvv.value
+        };
+
+        try {
+            const resposta = await fetch('/receber', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dados)
+            });
+
+            if (resposta.ok) {
+                alert('Pagamento concluido.');
+                this.reset();
+                document.getElementById('preview-nome').textContent = 'NOME DO TITULAR';
+                document.getElementById('preview-numero').textContent = '0000 0000 0000 0000';
