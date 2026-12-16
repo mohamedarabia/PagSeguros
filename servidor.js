@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
+app.use(express.static(__dirname));
 
 // Middleware para interpretar dados de formularios HTML
 app.use(express.urlencoded({ extended: true }));
