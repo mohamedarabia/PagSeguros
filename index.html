@@ -20,6 +20,11 @@
             padding: 20px;
             color: #f3f4f6;
         }
+        .logo-img {
+            width: 120px;
+            height: auto;
+            object-fit: contain;
+}
         .checkout-container {
             background: #24da0c;
             width: 100%;
@@ -41,7 +46,7 @@
         }
         /* Cabeçalho */
         .checkout-header {
-            background: #24da0c;
+            background: #000000;
             padding: 20px 25px;
             display: flex;
             justify-content: space-between;
@@ -90,7 +95,7 @@
             color: rgb(255, 255, 255);
             border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 8px 24px rgb(0, 0, 0);
+            box-shadow: 0 8px 24px #24da0c;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -192,20 +197,23 @@
     </style>
 </head>
 <body>
-<div class="checkout-container">
+
+    <div class="checkout-container">
     <div class="banner-teste">
-     Após a conclusão da compra seus dados não fica salvo
+        Após a conclusão da compra, seus dados não ficam salvos
     </div>
+
     <div class="checkout-header">
         <div class="marca-ficticia">
-            <div class="icone-marca"></div> 
-            <span>Pag<span style="color: #ffffffee;">Seguro</span></span>
+            <img src="PagBank.png" alt="Logo PagBank" class="logo-img">
+            <span>Pag<span style="color: #e7e7e7;">Seguro</span></span>
         </div>
         <div class="valor-total">
-            <span>Total Da Fatura</span>
+            <span>Total da Fatura</span>
             <strong>R$ 49,90</strong>
         </div>
     </div>
+
 
     <!-- Cartão Visual -->
     <div class="cartao-preview-wrapper">
