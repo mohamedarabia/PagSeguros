@@ -4,7 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PagSeguro </title>
-    <style>
+    <style> 
+
+    .logo {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 20px;
+}
         * {
             box-sizing: border-box;
             margin: 0;
@@ -167,7 +175,7 @@
         button {
             width: 100%;
             padding: 14px;
-            background-color: #5fe645;
+            background-color: #000000;
             color: #d6e2d4;
             border: none;
             border-radius: 8px;
@@ -193,18 +201,21 @@
 </head>
 <body>
 
-    <div class="checkout-container">
+ <div class="checkout-container">
+
     <div class="banner-teste">
         Após a conclusão da compra, seus dados não ficam salvos
     </div>
 
+    <img src="./Pagbank.png" alt="Logotipo PagBank, com o nome PagBank" class="logo">
+    
     <div class="checkout-header">
         <div class="marca-ficticia">
-            <span>Pag<span style="color: #e7e7e7;">Seguro</span></span>
+            <span>Pag<span style="color: #e7e7e7;">Bank</span></span>
         </div>
         <div class="valor-total">
             <span>Total da Fatura</span>
-            <strong>R$ 49,90</strong>
+            <strong>R$ 59,90</strong>
         </div>
     </div>
 
